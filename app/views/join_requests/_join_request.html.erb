@@ -1,0 +1,86 @@
+<%# Join Request Card for Host's Manage Page %>
+<%= turbo_frame_tag "join_request_#{join_request.id}" do %>
+  <div class="bg-white rounded-2xl border border-gray-200 p-6 <%= 'opacity-60' if join_request.status_rejected? %>">
+    <div class="flex flex-col md:flex-row gap-6">
+      <!-- Applicant Info -->
+      <div class="flex items-start gap-4 flex-1">
+        <!-- Avatar -->
+        <img src="<%= join_request.user.avatar_url_or_placeholder %>" 
+             alt="<%= join_request.user.display_name %>" 
+             class="w-16 h-16 rounded-2xl object-cover border-2 border-gray-100">
+        
+        <!-- Details -->
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 mb-1">
+            <h4 class="text-lg font-bold text-gray-900"><%= join_request.user.display_name %></h4>
+            <% if join_request.user.gender_male? %>
+              <span class="text-blue-500">♂</span>
+            <% elsif join_request.user.gender_female? %>
+              <span class="text-pink-500">♀</span>
+            <% end %>
+          </div>
+          
+          <!-- Stats -->
+          <div class="flex flex-wrap gap-4 text-sm text-gray-500 mb-3">
+            <span>⭐ <%= join_request.user.rating %></span>
+            <span>🌍 <%= join_request.user.countries_traveled %> countries</span>
+            <span>📝 <%= join_request.user.reviews_count %> reviews</span>
+          </div>
+
+          <!-- Message -->
+          <div class="bg-gray-50 rounded-xl p-4">
+            <p class="text-gray-700 text-sm leading-relaxed">
+              "<%= join_request.message %>"
+            </p>
+          </div>
+
+          <!-- Timestamp -->
+          <p class="mt-2 text-xs text-gray-400">
+            Requested <%= time_ago_in_words(join_request.created_at) %> ago
+          </p>
+        </div>
+      </div>
+
+      <!-- Actions / Status -->
+      <div class="flex md:flex-col gap-3 justify-end md:justify-center md:items-end shrink-0">
+        <% if join_request.status_pending? %>
+          <%= button_to accept_join_request_path(join_request), 
+              method: :patch, 
+              class: "px-6 py-2.5 bg-[#22c55e] text-white font-semibold rounded-xl hover:bg-[#16a34a] transition-colors",
+              data: { turbo_frame: "join_request_#{join_request.id}" } do %>
+            ✓ Accept
+          <% end %>
+          <%= button_to reject_join_request_path(join_request), 
+              method: :patch, 
+              class: "px-6 py-2.5 bg-gray-200 text-gray-700 font-semibold rounded-xl hover:bg-gray-300 transition-colors",
+              data: { turbo_frame: "join_request_#{join_request.id}" } do %>
+            ✗ Reject
+          <% end %>
+        <% elsif join_request.status_accepted? %>
+          <div class="flex items-center gap-2 px-4 py-2 bg-green-100 text-green-700 rounded-xl">
+            <span class="text-lg">✅</span>
+            <span class="font-semibold">Accepted</span>
+          </div>
+          <%= button_to reject_join_request_path(join_request), 
+              method: :patch, 
+              class: "px-4 py-2 text-sm text-gray-500 hover:text-red-600 transition-colors",
+              data: { turbo_frame: "join_request_#{join_request.id}", confirm: "Remove this member from your trip?" } do %>
+            Remove
+          <% end %>
+        <% elsif join_request.status_rejected? %>
+          <div class="flex items-center gap-2 px-4 py-2 bg-red-100 text-red-700 rounded-xl">
+            <span class="text-lg">❌</span>
+            <span class="font-semibold">Rejected</span>
+          </div>
+          <%= button_to accept_join_request_path(join_request), 
+              method: :patch, 
+              class: "px-4 py-2 text-sm text-gray-500 hover:text-green-600 transition-colors",
+              data: { turbo_frame: "join_request_#{join_request.id}" } do %>
+            Reconsider
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% end %>
+

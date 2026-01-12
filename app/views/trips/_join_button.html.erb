@@ -1,0 +1,54 @@
+<%# Join Button - Shows different states based on user's relationship to trip %>
+<%= turbo_frame_tag "join_button_#{trip.id}" do %>
+  <% if !user_signed_in? %>
+    <%= link_to new_user_session_path, data: { turbo_frame: "_top" }, class: "block w-full py-3.5 bg-[#22c55e] text-white text-center font-semibold rounded-lg hover:bg-[#16a34a] transition-colors" do %>
+      Sign in to Join
+    <% end %>
+  <% elsif trip.host?(current_user) %>
+    <%= link_to manage_trip_path(trip), data: { turbo_frame: "_top" }, class: "block w-full py-3.5 bg-gray-800 text-white text-center font-semibold rounded-lg hover:bg-gray-900 transition-colors" do %>
+      Manage Trip
+      <% if trip.pending_requests_count > 0 %>
+        <span class="ml-2 px-2 py-0.5 bg-red-500 text-white text-xs rounded-full"><%= trip.pending_requests_count %></span>
+      <% end %>
+    <% end %>
+  <% elsif trip.user_has_requested?(current_user) %>
+    <% request = trip.join_requests.find_by(user: current_user) %>
+    <% if request.status_pending? %>
+      <div class="flex gap-2">
+        <div class="flex-1 py-3.5 bg-amber-100 text-amber-800 text-center font-semibold rounded-lg">
+          Request Pending
+        </div>
+        <%= button_to join_request_path(request), method: :delete, class: "px-4 py-3.5 bg-gray-200 text-gray-700 font-semibold rounded-lg hover:bg-gray-300 transition-colors", data: { turbo_frame: "join_button_#{trip.id}" } do %>
+          Cancel
+        <% end %>
+      </div>
+    <% elsif request.status_accepted? %>
+      <div class="py-3.5 bg-green-100 text-green-800 text-center font-semibold rounded-lg">
+        ✅ You're In!
+      </div>
+    <% elsif request.status_rejected? %>
+      <div class="py-3.5 bg-red-100 text-red-800 text-center font-semibold rounded-lg">
+        ❌ Request Declined
+      </div>
+    <% end %>
+  <% elsif !trip.has_slots? %>
+    <div class="py-3.5 bg-gray-200 text-gray-500 text-center font-semibold rounded-lg cursor-not-allowed">
+      Trip Full
+    </div>
+  <% elsif current_user.profile_completion_percentage < 100 %>
+    <%# Show incomplete profile warning %>
+    <button 
+      type="button" 
+      onclick="document.getElementById('incompleteProfileModal<%= trip.id %>').classList.remove('hidden'); document.getElementById('incompleteProfileModal<%= trip.id %>').classList.add('flex'); document.body.style.overflow='hidden';"
+      class="block w-full py-3.5 bg-[#22c55e] text-white text-center font-semibold rounded-lg hover:bg-[#16a34a] transition-colors cursor-pointer">
+      Join the Trip
+    </button>
+  <% else %>
+    <button 
+      type="button" 
+      onclick="document.getElementById('joinModal<%= trip.id %>').classList.remove('hidden'); document.getElementById('joinModal<%= trip.id %>').classList.add('flex'); document.body.style.overflow='hidden';"
+      class="block w-full py-3.5 bg-[#22c55e] text-white text-center font-semibold rounded-lg hover:bg-[#16a34a] transition-colors cursor-pointer">
+      Join the Trip
+    </button>
+  <% end %>
+<% end %>

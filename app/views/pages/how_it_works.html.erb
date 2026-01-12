@@ -1,0 +1,47 @@
+<% content_for :title, "How It Works - Lockin" %>
+
+<div class="min-h-screen bg-white pt-32 pb-20">
+  <div class="max-w-4xl mx-auto px-4">
+    <!-- Header -->
+    <div class="text-center mb-20">
+      <h1 class="text-5xl md:text-7xl font-bold text-black mb-4">
+        How Lockin works
+      </h1>
+      <p class="text-xl text-black/50 max-w-2xl mx-auto">
+        Finding your travel tribe is easier than you think
+      </p>
+    </div>
+
+    <!-- Steps -->
+    <div class="space-y-8 mb-20">
+      <% [
+        { num: "01", title: "Create your profile", desc: "Sign up in seconds. Tell us about your travel style, interests, and what you're looking for in a travel buddy.", color: "bg-[#bfdbfe]" },
+        { num: "02", title: "Browse or create trips", desc: "Explore trips from other travelers or create your own. Filter by destination, budget, dates, and group preferences.", color: "bg-[#fbcfe8]" },
+        { num: "03", title: "Connect & plan", desc: "Request to join a trip or accept requests. Chat with potential buddies and finalize your adventure plans.", color: "bg-[#fef08a]" },
+        { num: "04", title: "Travel together", desc: "Hit the road with your new travel tribe! Make memories, share experiences, and maybe find lifelong friends.", color: "bg-[#d1fae5]" },
+      ].each do |step| %>
+        <div class="<%= step[:color] %> rounded-3xl p-8 md:p-12 flex flex-col md:flex-row gap-6 md:gap-12">
+          <div class="text-6xl md:text-8xl font-bold text-black/20">
+            <%= step[:num] %>
+          </div>
+          <div>
+            <h3 class="text-2xl md:text-3xl font-bold text-black mb-3"><%= step[:title] %></h3>
+            <p class="text-lg text-black/70 leading-relaxed"><%= step[:desc] %></p>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center">
+      <p class="text-xl text-black/50 mb-6">Ready to find your travel tribe?</p>
+      <%= link_to new_user_registration_path, class: "inline-flex items-center gap-3 px-10 py-5 bg-[#22c55e] text-white text-xl font-semibold rounded-full hover:bg-[#16a34a] transition-colors" do %>
+        <span class="flex items-center justify-center w-10 h-6 bg-white/30 rounded-full">
+          <span class="w-4 h-4 bg-white rounded-full"></span>
+        </span>
+        Get Started
+      <% end %>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" fill="none">
+  <defs>
+    <linearGradient id="forestSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#D9F99D"/>
+      <stop offset="100%" style="stop-color:#BEF264"/>
+    </linearGradient>
+    <linearGradient id="tree1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#166534"/>
+      <stop offset="100%" style="stop-color:#14532D"/>
+    </linearGradient>
+    <linearGradient id="tree2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#22C55E"/>
+      <stop offset="100%" style="stop-color:#15803D"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" fill="url(#forestSky)"/>
+  <!-- Ground -->
+  <rect x="0" y="350" width="800" height="50" fill="#15803D"/>
+  <!-- Trees (back row) -->
+  <polygon points="50,350 100,150 150,350" fill="url(#tree1)"/>
+  <polygon points="150,350 220,120 290,350" fill="url(#tree1)"/>
+  <polygon points="300,350 380,100 460,350" fill="url(#tree1)"/>
+  <polygon points="450,350 520,130 590,350" fill="url(#tree1)"/>
+  <polygon points="600,350 680,110 760,350" fill="url(#tree1)"/>
+  <!-- Trees (front row) -->
+  <polygon points="0,400 80,200 160,400" fill="url(#tree2)"/>
+  <polygon points="200,400 280,180 360,400" fill="url(#tree2)"/>
+  <polygon points="400,400 500,160 600,400" fill="url(#tree2)"/>
+  <polygon points="650,400 730,190 800,400" fill="url(#tree2)"/>
+  <!-- Birds -->
+  <path d="M300 80 Q310 70 320 80 Q330 70 340 80" stroke="#374151" stroke-width="2" fill="none"/>
+  <path d="M500 100 Q510 90 520 100 Q530 90 540 100" stroke="#374151" stroke-width="2" fill="none"/>
+</svg>

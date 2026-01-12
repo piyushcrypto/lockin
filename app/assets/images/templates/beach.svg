@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" fill="none">
+  <defs>
+    <linearGradient id="oceanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#06B6D4"/>
+      <stop offset="100%" style="stop-color:#0891B2"/>
+    </linearGradient>
+    <linearGradient id="sandGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FDE68A"/>
+      <stop offset="100%" style="stop-color:#FCD34D"/>
+    </linearGradient>
+    <linearGradient id="sunsetSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#F97316"/>
+      <stop offset="50%" style="stop-color:#FB923C"/>
+      <stop offset="100%" style="stop-color:#FDBA74"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" fill="url(#sunsetSky)"/>
+  <!-- Sun -->
+  <circle cx="400" cy="100" r="60" fill="#FCD34D"/>
+  <!-- Ocean -->
+  <ellipse cx="400" cy="280" rx="450" ry="100" fill="url(#oceanGrad)"/>
+  <!-- Beach -->
+  <ellipse cx="400" cy="380" rx="500" ry="80" fill="url(#sandGrad)"/>
+  <!-- Palm tree trunk -->
+  <path d="M150 400 L160 300 L170 400" fill="#92400E"/>
+  <!-- Palm leaves -->
+  <ellipse cx="120" cy="290" rx="40" ry="15" fill="#22C55E" transform="rotate(-30 120 290)"/>
+  <ellipse cx="160" cy="280" rx="40" ry="15" fill="#16A34A" transform="rotate(10 160 280)"/>
+  <ellipse cx="190" cy="290" rx="40" ry="15" fill="#22C55E" transform="rotate(45 190 290)"/>
+</svg>

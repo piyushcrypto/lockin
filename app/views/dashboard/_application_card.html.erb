@@ -1,0 +1,52 @@
+<%# Application Card - Shows trip info and status %>
+<div class="bg-white/90 backdrop-blur-sm rounded-2xl border border-gray-200 p-5 <%= 'opacity-60' if request.status_rejected? %>">
+  <div class="flex flex-col md:flex-row md:items-center gap-4">
+    <!-- Trip Image -->
+    <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-[#60a5fa] to-[#a78bfa] flex items-center justify-center text-2xl shrink-0">
+      <%= ["🏔️", "🏖️", "🌴", "🌊", "⛺"].sample %>
+    </div>
+
+    <!-- Trip Info -->
+    <div class="flex-1 min-w-0">
+      <%= link_to trip_path(request.trip), class: "block group" do %>
+        <h3 class="text-lg font-bold text-gray-900 group-hover:text-[#22c55e] transition-colors truncate">
+          <%= request.trip.title %>
+        </h3>
+      <% end %>
+      <p class="text-gray-500 text-sm mb-1">
+        <%= request.trip.location %> • <%= request.trip.start_date.strftime("%b %d, %Y") %>
+      </p>
+      <p class="text-gray-400 text-xs">
+        Hosted by <span class="font-medium text-gray-600"><%= request.trip.user.display_name %></span>
+        • Applied <%= time_ago_in_words(request.created_at) %> ago
+      </p>
+    </div>
+
+    <!-- Status Badge & Actions -->
+    <div class="flex items-center gap-3 shrink-0">
+      <% if request.status_pending? %>
+        <span class="px-4 py-2 bg-amber-100 text-amber-700 font-semibold rounded-xl">
+          ⏳ Pending
+        </span>
+        <%= button_to join_request_path(request), 
+            method: :delete, 
+            class: "px-4 py-2 text-gray-500 hover:text-red-600 transition-colors text-sm",
+            data: { confirm: "Cancel your application?" } do %>
+          Cancel
+        <% end %>
+      <% elsif request.status_accepted? %>
+        <span class="px-4 py-2 bg-green-100 text-green-700 font-semibold rounded-xl">
+          ✅ Accepted
+        </span>
+        <%= link_to trip_chat_path(request.trip), class: "px-4 py-2 bg-[#22c55e] text-white font-semibold rounded-xl hover:bg-[#16a34a] transition-colors" do %>
+          💬 Chat
+        <% end %>
+      <% elsif request.status_rejected? %>
+        <span class="px-4 py-2 bg-red-100 text-red-700 font-semibold rounded-xl">
+          ❌ Declined
+        </span>
+      <% end %>
+    </div>
+  </div>
+</div>
+

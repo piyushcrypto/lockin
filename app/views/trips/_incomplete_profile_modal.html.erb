@@ -1,0 +1,59 @@
+<%# Incomplete Profile Warning Modal %>
+<div id="incompleteProfileModal<%= trip.id %>" 
+     class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/50 backdrop-blur-sm"
+     onclick="if(event.target === this) { this.classList.add('hidden'); this.classList.remove('flex'); document.body.style.overflow=''; }">
+  <div class="bg-white rounded-3xl p-8 max-w-md w-full mx-4 shadow-2xl" onclick="event.stopPropagation()">
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-6">
+      <h3 class="text-2xl font-bold text-gray-900">Complete Your Profile</h3>
+      <button type="button" 
+              onclick="document.getElementById('incompleteProfileModal<%= trip.id %>').classList.add('hidden'); document.getElementById('incompleteProfileModal<%= trip.id %>').classList.remove('flex'); document.body.style.overflow='';"
+              class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Warning Icon -->
+    <div class="flex justify-center mb-6">
+      <div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center">
+        <span class="text-4xl">⚠️</span>
+      </div>
+    </div>
+
+    <!-- Message -->
+    <div class="text-center mb-6">
+      <p class="text-lg font-semibold text-gray-900 mb-2">
+        You need to complete your profile 100% before joining a trip
+      </p>
+      <p class="text-gray-500">
+        This helps build trust in our community and ensures hosts can verify who's joining their trip.
+      </p>
+      
+      <!-- Current Progress -->
+      <div class="mt-4 p-4 bg-gray-50 rounded-xl">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-sm font-medium text-gray-700">Your Progress</span>
+          <span class="text-sm font-bold text-amber-500"><%= current_user.profile_completion_percentage %>%</span>
+        </div>
+        <div class="w-full bg-gray-200 rounded-full h-2">
+          <div class="bg-gradient-to-r from-amber-400 to-amber-500 h-2 rounded-full" style="width: <%= current_user.profile_completion_percentage %>%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex gap-3">
+      <button type="button" 
+              onclick="document.getElementById('incompleteProfileModal<%= trip.id %>').classList.add('hidden'); document.getElementById('incompleteProfileModal<%= trip.id %>').classList.remove('flex'); document.body.style.overflow='';"
+              class="flex-1 py-3.5 px-4 border border-gray-200 text-gray-700 font-semibold rounded-xl hover:bg-gray-50 transition-colors">
+        Keep Browsing
+      </button>
+      <%= link_to complete_profile_path, class: "flex-1 py-3.5 px-4 bg-[#22c55e] text-white font-semibold rounded-xl hover:bg-[#16a34a] transition-colors text-center" do %>
+        Complete Profile
+      <% end %>
+    </div>
+  </div>
+</div>
+

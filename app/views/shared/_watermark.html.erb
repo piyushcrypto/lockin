@@ -1,0 +1,13 @@
+<%# Diagonal "lockin." watermark pattern - Armani style %>
+<div class="fixed inset-0 overflow-hidden pointer-events-none select-none" style="z-index: 1;">
+  <div class="absolute flex flex-col gap-10" style="transform: rotate(-35deg); transform-origin: center center; top: -50%; left: -50%; width: 200%; height: 200%;">
+    <% 50.times do |row| %>
+      <div class="flex gap-16 whitespace-nowrap <%= row.even? ? '' : 'ml-28' %>">
+        <% 40.times do %>
+          <span class="text-2xl font-bold tracking-wide" style="color: rgba(0, 0, 0, 0.035);">lockin.</span>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>
+

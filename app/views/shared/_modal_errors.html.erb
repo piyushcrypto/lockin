@@ -1,0 +1,18 @@
+<%= turbo_frame_tag "join_modal_errors" do %>
+  <% if errors.present? %>
+    <div class="mb-4 p-4 bg-red-50 border border-red-200 rounded-xl">
+      <div class="flex items-start gap-3">
+        <span class="text-red-500 text-lg">⚠️</span>
+        <div>
+          <p class="font-semibold text-red-700 mb-1">Please fix the following:</p>
+          <ul class="text-sm text-red-600 list-disc list-inside">
+            <% errors.each do |error| %>
+              <li><%= error %></li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    </div>
+  <% end %>
+<% end %>
+

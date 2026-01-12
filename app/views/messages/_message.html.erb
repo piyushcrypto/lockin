@@ -1,0 +1,31 @@
+<%# WhatsApp-style message bubble %>
+<% is_own_message = message.user == current_user %>
+
+<div class="flex <%= is_own_message ? 'justify-end' : 'justify-start' %> mb-4" id="message_<%= message.id %>">
+  <div class="flex items-end gap-2 max-w-[75%] <%= is_own_message ? 'flex-row-reverse' : '' %>">
+    <!-- Avatar (only for others' messages) -->
+    <% unless is_own_message %>
+      <img src="<%= message.user.avatar_url_or_placeholder %>" 
+           alt="<%= message.user.display_name %>" 
+           class="w-8 h-8 rounded-full object-cover shrink-0">
+    <% end %>
+
+    <!-- Message Bubble -->
+    <div class="<%= is_own_message ? 'bg-[#22c55e] text-white' : 'bg-gray-100 text-gray-900' %> rounded-2xl px-4 py-3 <%= is_own_message ? 'rounded-br-md' : 'rounded-bl-md' %>">
+      <% unless is_own_message %>
+        <p class="text-xs font-semibold mb-1 <%= is_own_message ? 'text-white/80' : 'text-gray-500' %>">
+          <%= message.user.display_name %>
+        </p>
+      <% end %>
+      
+      <p class="text-sm leading-relaxed whitespace-pre-wrap break-words">
+        <%= message.content %>
+      </p>
+      
+      <p class="text-xs mt-1 <%= is_own_message ? 'text-white/60' : 'text-gray-400' %> text-right">
+        <%= message.created_at.strftime("%I:%M %p") %>
+      </p>
+    </div>
+  </div>
+</div>
+

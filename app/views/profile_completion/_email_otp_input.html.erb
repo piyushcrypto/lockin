@@ -1,0 +1,31 @@
+<div class="p-4 bg-blue-50 rounded-xl">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-2xl">📧</span>
+    <div>
+      <p class="font-medium text-gray-900">Enter OTP sent to your email</p>
+      <p class="text-sm text-gray-500">Demo OTP: <code class="bg-white px-2 py-0.5 rounded">654321</code></p>
+    </div>
+  </div>
+  
+  <% if defined?(error) && error.present? %>
+    <div class="mb-3 p-2 bg-red-100 text-red-700 text-sm rounded-lg">
+      <%= error %>
+    </div>
+  <% end %>
+
+  <%= form_with url: verify_email_otp_path, method: :post, class: "flex gap-3", data: { turbo_frame: "email_verification" } do |f| %>
+    <%= f.text_field :otp, 
+        placeholder: "Enter 6-digit OTP",
+        maxlength: 6,
+        pattern: "[0-9]{6}",
+        class: "flex-1 px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#22c55e] focus:border-transparent text-center tracking-widest font-mono text-lg" %>
+    <%= f.submit "Verify", class: "px-6 py-2.5 bg-[#22c55e] text-white font-semibold rounded-lg hover:bg-[#16a34a] transition-colors cursor-pointer" %>
+  <% end %>
+  
+  <div class="mt-2 text-center">
+    <%= button_to send_email_otp_path, method: :post, class: "text-sm text-[#22c55e] hover:underline", data: { turbo_frame: "email_verification" } do %>
+      Resend OTP
+    <% end %>
+  </div>
+</div>
+
