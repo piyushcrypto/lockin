@@ -7,6 +7,9 @@ class MessagesController < ApplicationController
   def index
     @messages = @trip.messages.includes(:user).chronological
     @message = @trip.messages.build
+    
+    # Mark messages as read when viewing the chat
+    ChatReadReceipt.mark_as_read!(current_user, @trip)
   end
 
   # POST /trips/:trip_id/messages

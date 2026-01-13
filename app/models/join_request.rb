@@ -18,6 +18,9 @@ class JoinRequest < ApplicationRecord
 
   # Callbacks
   after_save :update_trip_people_count, if: :saved_change_to_status?
+  after_create_commit :notify_trip_owner_of_new_request
+  after_update_commit :notify_status_change, if: :saved_change_to_status?
+  after_destroy_commit :notify_trip_owner_of_cancelled_request
 
   private
 
@@ -43,5 +46,17 @@ class JoinRequest < ApplicationRecord
       # Decrement when removed from accepted (rejected or pending)
       trip.decrement!(:people_joined) if trip.people_joined > 1
     end
+  end
+
+  def notify_trip_owner_of_new_request
+    NotificationBroadcaster.notify_join_request_change(self)
+  end
+
+  def notify_status_change
+    NotificationBroadcaster.notify_join_request_change(self)
+  end
+
+  def notify_trip_owner_of_cancelled_request
+    NotificationBroadcaster.notify_join_request_change(self)
   end
 end

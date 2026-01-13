@@ -12,6 +12,7 @@ class Message < ApplicationRecord
 
   # Callbacks
   after_create_commit :broadcast_message
+  after_create_commit :notify_members
 
   private
 
@@ -26,5 +27,9 @@ class Message < ApplicationRecord
                         target: "messages",
                         partial: "messages/message",
                         locals: { message: self }
+  end
+
+  def notify_members
+    NotificationBroadcaster.notify_new_message(self)
   end
 end

@@ -1,4 +1,4 @@
-<% content_for :title, "Inbox - Lockin" %>
+<% content_for :title, "Messages - Lockin" %>
 
 <div class="min-h-screen pt-24 pb-20">
   <div class="max-w-6xl mx-auto px-4 md:px-8">
@@ -8,43 +8,52 @@
 
       <!-- Main Content -->
       <main class="flex-1">
-        <h1 class="text-3xl font-bold text-gray-900 mb-6">Inbox</h1>
+        <h1 class="text-3xl font-bold text-gray-900 mb-6">Messages</h1>
 
-        <% if @chats.any? %>
+        <% if @chats_with_unread.any? %>
           <div class="bg-white/90 backdrop-blur-sm rounded-3xl border border-gray-200 overflow-hidden">
-            <% @chats.each_with_index do |trip, index| %>
-              <%= link_to trip_chat_path(trip), class: "flex items-center gap-4 p-5 hover:bg-gray-50 transition-colors #{index > 0 ? 'border-t border-gray-100' : ''}" do %>
+            <% @chats_with_unread.each_with_index do |chat_data, index| %>
+              <% trip = chat_data[:trip] %>
+              <% unread_count = chat_data[:unread_count] %>
+              <%= link_to trip_chat_path(trip), class: "flex items-center gap-4 p-4 hover:bg-gray-50 transition-colors #{index > 0 ? 'border-t border-gray-100' : ''} #{unread_count > 0 ? 'bg-green-50/50' : ''}" do %>
                 <!-- Trip Image -->
-                <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#60a5fa] to-[#a78bfa] flex items-center justify-center text-2xl shrink-0">
-                  <%= ["🏔️", "🏖️", "🌴", "🌊", "⛺"].sample %>
+                <div class="relative">
+                  <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#60a5fa] to-[#a78bfa] flex items-center justify-center text-xl shrink-0">
+                    <%= ["🏔️", "🏖️", "🌴", "🌊", "⛺"].sample %>
+                  </div>
+                  <% if unread_count > 0 %>
+                    <span class="absolute -top-1 -right-1 min-w-[18px] h-[18px] flex items-center justify-center text-[10px] font-bold text-white bg-red-500 rounded-full px-1">
+                      <%= unread_count > 99 ? '99+' : unread_count %>
+                    </span>
+                  <% end %>
                 </div>
 
                 <!-- Chat Info -->
                 <div class="flex-1 min-w-0">
-                  <div class="flex items-center justify-between mb-1">
-                    <h3 class="font-bold text-gray-900 truncate"><%= trip.title.truncate(30) %></h3>
-                    <% last_message = trip.messages.last %>
+                  <div class="flex items-center justify-between mb-0.5">
+                    <h3 class="font-bold text-gray-900 truncate text-sm <%= unread_count > 0 ? 'text-black' : '' %>"><%= trip.title.truncate(35) %></h3>
+                    <% last_message = trip.messages.order(created_at: :desc).first %>
                     <% if last_message %>
-                      <span class="text-xs text-gray-400 shrink-0 ml-2">
+                      <span class="text-[11px] text-gray-400 shrink-0 ml-2">
                         <%= time_ago_in_words(last_message.created_at) %>
                       </span>
                     <% end %>
                   </div>
-                  <p class="text-sm text-gray-500 truncate">
+                  <p class="text-[13px] text-gray-500 truncate <%= unread_count > 0 ? 'font-medium text-gray-700' : '' %>">
                     <% if last_message %>
-                      <span class="font-medium"><%= last_message.user.display_name %>:</span>
-                      <%= last_message.content.truncate(50) %>
+                      <span class="<%= unread_count > 0 ? 'font-semibold' : 'font-medium' %>"><%= last_message.user.display_name %>:</span>
+                      <%= last_message.content.truncate(45) %>
                     <% else %>
                       <span class="text-gray-400 italic">No messages yet</span>
                     <% end %>
                   </p>
-                  <p class="text-xs text-gray-400 mt-1">
+                  <p class="text-[11px] text-gray-400 mt-0.5">
                     <%= trip.people_joined %> members • <%= trip.location %>
                   </p>
                 </div>
 
                 <!-- Arrow -->
-                <svg class="w-5 h-5 text-gray-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 text-gray-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                 </svg>
               <% end %>

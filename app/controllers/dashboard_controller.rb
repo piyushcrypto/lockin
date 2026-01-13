@@ -15,17 +15,17 @@ class DashboardController < ApplicationController
 
   # Inbox (chats for my accepted trips)
   def inbox
-    # Trips I created
-    my_created_trips = current_user.trips.joins(:messages).distinct
-
-    # Trips I'm accepted into
-    accepted_trip_ids = current_user.join_requests.accepted.pluck(:trip_id)
-    accepted_trips = Trip.where(id: accepted_trip_ids)
-
-    # Combine and order by last message
-    @chats = (my_created_trips + accepted_trips).uniq.sort_by do |trip|
-      trip.messages.maximum(:created_at) || trip.created_at
-    end.reverse
+    # Get all chats with unread counts using the User model method
+    @chats_with_unread = current_user.chats_with_unread_counts
+    
+    # Sort by unread first, then by last message time
+    @chats_with_unread = @chats_with_unread.sort_by do |chat_data|
+      trip = chat_data[:trip]
+      unread = chat_data[:unread_count]
+      last_msg_time = trip.messages.maximum(:created_at) || trip.created_at
+      # Unread chats first (negative unread count for desc), then by time
+      [-unread, -last_msg_time.to_i]
+    end
   end
 end
 

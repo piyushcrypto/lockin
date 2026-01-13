@@ -13,6 +13,7 @@ class User < ApplicationRecord
   has_many :requested_trips, through: :join_requests, source: :trip
   has_many :accepted_trips, -> { joins(:join_requests).where(join_requests: { status: :accepted }) }, through: :join_requests, source: :trip
   has_many :messages, dependent: :destroy
+  has_many :chat_read_receipts, dependent: :destroy
 
   # Enums
   enum :gender, { not_specified: 0, male: 1, female: 2, other: 3 }, prefix: true
@@ -94,5 +95,35 @@ class User < ApplicationRecord
   # Placeholder for reviews count (can be stored in DB later)
   def reviews_count
     rand(5..150)
+  end
+
+  # ===== NOTIFICATION METHODS =====
+
+  # Get total pending join requests for trips I own
+  def pending_requests_count
+    JoinRequest.where(trip_id: trips.select(:id), status: :pending).count
+  end
+
+  # Get all trips I'm a member of (my trips + accepted trips)
+  def member_trips
+    Trip.where(id: trips.select(:id))
+        .or(Trip.where(id: JoinRequest.where(user_id: id, status: :accepted).select(:trip_id)))
+  end
+
+  # Get total unread messages across all my chats
+  def total_unread_messages_count
+    total = 0
+    member_trips.each do |trip|
+      total += ChatReadReceipt.unread_count_for(self, trip)
+    end
+    total
+  end
+
+  # Get list of chats with unread counts
+  def chats_with_unread_counts
+    member_trips.map do |trip|
+      unread = ChatReadReceipt.unread_count_for(self, trip)
+      { trip: trip, unread_count: unread }
+    end.sort_by { |c| c[:unread_count] > 0 ? 0 : 1 }
   end
 end

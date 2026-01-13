@@ -5,6 +5,7 @@ class Trip < ApplicationRecord
   has_many :applicants, through: :join_requests, source: :user
   has_many :accepted_members, -> { joins(:join_requests).where(join_requests: { status: :accepted }) }, through: :join_requests, source: :user
   has_many :messages, dependent: :destroy
+  has_many :chat_read_receipts, dependent: :destroy
 
   # Enums
   enum :preferred_gender, { any: 0, male: 1, female: 2 }, prefix: true
